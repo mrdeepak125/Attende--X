@@ -52,7 +52,9 @@ export default function LoginPage() {
       }
     } catch (err) {
       console.error(err);
-      alert('Server error during login');
+      alert(
+        `Cannot reach Auth Server (${AUTH_URL}). Open http://localhost:3000 on your laptop, or connect a live Render backend URL.`
+      );
     } finally {
       setLoading(false);
     }

@@ -47,7 +47,9 @@ export default function RegistrationPage() {
       }
     } catch (err) {
       console.error(err);
-      alert('Server error during registration');
+      alert(
+        `Cannot reach Auth Server (${AUTH_URL}). If using Vercel on another device or HTTPS, deploy the backend to Render with MongoDB Atlas — or open http://localhost:3000 on your laptop.`
+      );
     } finally {
       setLoading(false);
     }
