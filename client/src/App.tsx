@@ -5,11 +5,12 @@ import LoginPage from './pages/LoginPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import OTPVerifyPage from './pages/OTPVerifyPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
+import BiometricSetupPage from './pages/BiometricSetupPage';
 import JoinRoomPage from './pages/JoinRoomPage';
 import MeetingPage from './pages/MeetingPage';
 import TeacherDashboard from './pages/TeacherDashboard';
 
-const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
+const ProtectedRoute = ({ children }: { children: React.ReactElement }) => {
   const token = localStorage.getItem('token');
   if (!token) return <Navigate to="/login" replace />;
   return children;
@@ -25,8 +26,30 @@ export default function App() {
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/verify-otp" element={<OTPVerifyPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
-        <Route path="/join-room" element={<JoinRoomPage />} />
-        <Route path="/meeting" element={<MeetingPage />} />
+        <Route
+          path="/biometric-setup"
+          element={
+            <ProtectedRoute>
+              <BiometricSetupPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/join-room"
+          element={
+            <ProtectedRoute>
+              <JoinRoomPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/meeting"
+          element={
+            <ProtectedRoute>
+              <MeetingPage />
+            </ProtectedRoute>
+          }
+        />
         <Route
           path="/dashboard"
           element={

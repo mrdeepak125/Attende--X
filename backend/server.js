@@ -7,25 +7,26 @@ const app = express();
 
 connectDB();
 
-// CORS configuration
-app.use(cors({
-  origin: [
-    "http://localhost:3000",
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    "http://localhost:7000",
-    "http://10.211.180.187:3000",
-    "https://attende-x.vercel.app",
-    "https://attende-x-1.onrender.com",
-    "https://attende-x-2.onrender.com"
-  ]
-}));
+app.use(
+  cors({
+    origin: [
+      /^http:\/\/localhost(:\d+)?$/,
+      /^http:\/\/127\.0\.0\.1(:\d+)?$/,
+      /\.vercel\.app$/,
+      /\.onrender\.com$/,
+      "http://10.211.180.187:3000",
+    ],
+  })
+);
 
-app.use(express.json());
+app.use(express.json({ limit: "25mb" }));
 
 app.use("/api/auth", require("./routes/authRoutes"));
+app.use("/api/biometrics", require("./routes/biometricRoutes"));
+
+app.get("/", (req, res) => {
+  res.json({ status: "Attende-X Auth & Biometrics Server Running" });
+});
 
 const APP_PORT = process.env.PORT || 5000;
-app.listen(APP_PORT, () =>
-  console.log(`Server running on port ${APP_PORT}`)
-);
+app.listen(APP_PORT, () => console.log(`Server running on port ${APP_PORT}`));
