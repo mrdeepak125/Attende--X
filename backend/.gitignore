@@ -31,6 +31,8 @@ build/
 # Temporary files
 tmp/
 temp/
+biometrics/
+live/
 
 bun.lockb
 ./bun.lockb

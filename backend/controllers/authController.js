@@ -111,7 +111,9 @@ exports.signup = async function (req, res) {
         // Update their record with fresh details in case anything changed
         await User.updateOne({ email: cleanEmail }, {
           userType:  userType  || existing.userType,
+          role:      userType  || existing.role,
           username:  (username && username.trim()) || existing.username,
+          fullName:  (username && username.trim()) || existing.fullName,
           password:  await bcrypt.hash(password, 10), // update password too
         });
 
@@ -147,7 +149,9 @@ exports.signup = async function (req, res) {
       email:         cleanEmail,
       password:      hashed,
       userType:      userType,
+      role:          userType,
       username:      (username && username.trim()) || cleanEmail.split("@")[0],
+      fullName:      (username && username.trim()) || cleanEmail.split("@")[0],
       originalImage: originalImage,
       isVerified:    false
     });
@@ -272,7 +276,14 @@ exports.verifyOtp = async function (req, res) {
         token:    token,
         userType: user.userType,
         username: user.username,
-        email:    user.email
+        email:    user.email,
+        user: {
+          email: user.email,
+          fullName: user.fullName || user.username,
+          role: user.role || user.userType,
+          faceEnrolled: user.faceEnrolled,
+          voiceEnrolled: user.voiceEnrolled
+        }
       });
     }
 
@@ -335,7 +346,14 @@ exports.login = async function (req, res) {
       token:    token,
       userType: user.userType,
       username: user.username || cleanEmail.split("@")[0],
-      email:    user.email
+      email:    user.email,
+      user: {
+        email: user.email,
+        fullName: user.fullName || user.username,
+        role: user.role || user.userType,
+        faceEnrolled: user.faceEnrolled,
+        voiceEnrolled: user.voiceEnrolled
+      }
     });
 
   } catch (err) {

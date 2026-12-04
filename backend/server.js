@@ -11,6 +11,11 @@ const app = express();
 
 connectDB();
 
+app.use((req, res, next) => {
+  res.setHeader("Access-Control-Allow-Private-Network", "true");
+  next();
+});
+
 // ── CORS ──────────────────────────────────────────────────────────────────────
 app.use(cors({
   origin: function (origin, callback) {
@@ -33,7 +38,7 @@ app.use(cors({
   credentials: true
 }));
 
-app.use(express.json({ limit: "10mb" }));
+app.use(express.json({ limit: "25mb" }));
 
 // ── Status page ───────────────────────────────────────────────────────────────
 app.get("/", function (req, res) {
@@ -71,6 +76,7 @@ app.get("/health", function (req, res) {
 
 // ── Auth routes ───────────────────────────────────────────────────────────────
 app.use("/api/auth", require("./routes/authRoutes"));
+app.use("/api/biometrics", require("./routes/biometricRoutes"));
 
 // ── 404 ───────────────────────────────────────────────────────────────────────
 app.use(function (req, res) {
