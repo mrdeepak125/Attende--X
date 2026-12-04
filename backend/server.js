@@ -7,6 +7,11 @@ const app = express();
 
 connectDB();
 
+app.use((req, res, next) => {
+  res.setHeader("Access-Control-Allow-Private-Network", "true");
+  next();
+});
+
 app.use(
   cors({
     origin: [
